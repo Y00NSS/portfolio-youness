@@ -4,27 +4,41 @@
     "to": "2027",
     "title": "Bachelor's Degree Year 2 in Electronics, Electrical Energy and Automation (EEA)",
     "company": "Université Grenoble Alpes (UGA), Grenoble, France",
-    "description": "Coursework in electronics, automation, embedded systems, signal processing, electrical energy, and industrial automation."
-  },
-  {
-    "from": "2025",
-    "to": "2026",
-    "title": "Bachelor's Degree Year 1 in Electronics – Engineering Sciences (SPI)",
-    "company": "Université de Bretagne Occidentale (UBO), Brest, France",
-    "description": "Scientific and technical education focused on electronics, electrical circuits, applied mathematics, programming, and an introduction to automated systems."
+    "logo": "/logos/UGA.jpg",
+    "description": "My studies cover analog and digital electronics, power electronics, automatic control, and signal processing. I also study applied mathematics, including vector spaces and linear maps, and physics, with a focus on oscillations and vibrations. In lab sessions, I work with diodes, MOSFETs, and DC–DC converters, using measurements to compare circuit behavior with theory.",
+    "media": [
+      {
+        "src": "/education/uga-eea.png",
+        "alt": "Electronics, Electrical Energy and Automation at Université Grenoble Alpes",
+        "href": "https://dlst.univ-grenoble-alpes.fr/formations/mentions-et-parcours/electronique-energie-electrique-automatique/"
+      }
+    ]
   },
   {
     "from": "2024",
-    "to": "2025",
-    "title": "Bachelor's Degree Year 1 in Computer Science – Engineering Sciences (ISI)",
+    "to": "2026",
+    "title": "Undergraduate Studies in Engineering Sciences",
     "company": "Université de Bretagne Occidentale (UBO), Brest, France",
-    "description": "Foundation in computer science, algorithms, programming, mathematics, and logic, with an introduction to engineering sciences."
+    "logo": "/logos/UBO.jpg",
+    "programs": [
+      {
+        "period": "2025–2026",
+        "name": "Year 1 in Electronics – Engineering Sciences (SPI)",
+        "description": "Studied circuit analysis, analog electronics, and applied mathematics, with an introduction to automatic control."
+      },
+      {
+        "period": "2024–2025",
+        "name": "Year 1 in Computer Science – Engineering Sciences (ISI)",
+        "description": "Studied programming, algorithms, logic, and mathematics."
+      }
+    ]
   },
   {
     "from": "2023",
     "to": "2024",
     "title": "Mathematics Baccalaureate",
     "company": "Al Azhar High School, Morocco",
-    "description": "Specialization in Mathematics and Physics."
+    "logo": "/logos/Azhar.jpg",
+    "description": "Completed a mathematics-focused baccalaureate with coursework in mathematics and physics."
   }
 ]

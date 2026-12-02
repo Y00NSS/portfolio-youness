@@ -1,129 +1,177 @@
-'use client';
+"use client";
 
-import React, {useState} from 'react';
-import Container from "@/components/Container";
-import {Input} from "@/components/ui/input";
-import {Textarea} from "@/components/ui/textarea";
-import {Button} from "@/components/ui/button";
-import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group";
-import {PaperPlaneIcon, ReloadIcon} from "@radix-ui/react-icons";
-import {toast} from "sonner";
-import {useRouter} from "next/navigation";
-import me from "../../change_data/hero_section.json";
-import {Label} from "@/components/ui/label";
+import { useState, type FormEvent } from "react";
+import { PaperPlaneIcon, ReloadIcon } from "@radix-ui/react-icons";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Textarea } from "@/components/ui/textarea";
+import me from "@/change_data/hero_section.json";
 
-const ContactForm = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [interested, setInterested] = useState('');
+const fieldClassName =
+  "rounded-lg border-white/20 bg-[#050B18] text-white placeholder:text-slate-400 focus-visible:ring-[#F28C45]";
+
+export default function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [interested, setInterested] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const router = useRouter();
-  // @ts-ignore
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitted) return;
 
-  try {
     setSubmitted(true);
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: "3bf2af96-5b72-4a62-b965-97024adbd2c9",
-        subject: "Nouveau message depuis mon portfolio",
-        from_name: "Portfolio Youness",
-        name: name,
-        email: email,
-        message: message,
-        interested: interested,
-      }),
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "3bf2af96-5b72-4a62-b965-97024adbd2c9",
+          subject: "Nouveau message depuis mon portfolio",
+          from_name: "Portfolio Youness",
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          interested,
+        }),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (data.success) {
-      toast.success(`Merci ${name}, votre message a été envoyé ✅`);
+      if (!response.ok || !data.success) {
+        toast.error("Impossible d’envoyer le message. Réessayez.");
+        return;
+      }
 
+      toast.success(`Merci ${name.trim()}, votre message a été envoyé.`);
       setName("");
       setEmail("");
       setMessage("");
       setInterested("");
-      setSubmitted(false);
-    } else {
-      toast.error("Impossible d'envoyer le message ❌");
+    } catch {
+      toast.error("Impossible d’envoyer le message. Réessayez.");
+    } finally {
       setSubmitted(false);
     }
-  } catch (error) {
-    toast.error("Oops! Something went wrong.");
-    setSubmitted(false);
   }
-};
 
   return (
-      <div className="">
-        <div
-            className="p-5 border-t bg-muted sm:p-10 w-[100vw] relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw]">
-          <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-              <div className="grid grid-rows-2 animate-fade-left">
-                <p className="tracking-tight font-bold sm:text-3xl text-2xl sm:w-96 mr-5">
-                  Let's collaborate on <span className="text-primary">innovative</span> and <span className="text-primary">exciting</span>
-                  <span className="text-primary"> projects </span>
-                  innovative and exciting ! 🚀
-                </p>
-                <div className="flex flex-col justify-end gap-5">
-                  <div>I am interested in ...</div>
-                  <RadioGroup defaultValue={interested} className="flex flex-wrap ">
-                    {me.i_will_do.map(item => (
-                        <div key={item}>
-                          <RadioGroupItem
-                              value={item}
-                              id={item}
-                              className="peer sr-only"
-                              onClick={(e) => {
-                                // @ts-ignore
-                                setInterested(e.target.value);
-                              }}
-                          />
-                          <Label
-                              htmlFor={item}
-                              className={`flex flex-col items-center capitalize justify-between rounded-md border 
-                              border-primary transition-all duration-300 bg-popover shadow-lg hover:shadow-primary p-2 hover:bg-accent hover:text-accent-foreground 
-                              ${interested === item ? 'peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-background [&:has([data-state=checked])]:bg-primary' : ''}`}
-                          >
-                            {item}
-                          </Label>
-                        </div>
-                    ))}
-                  </RadioGroup>
+    <section aria-labelledby="contact-heading" className="px-6 py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl">
+        <h2
+          id="contact-heading"
+          className="section-heading-accent mb-8 text-2xl font-bold sm:text-4xl"
+        >
+          Contact
+        </h2>
 
-                </div>
-              </div>
-              <div className=" text-lg sm:leading-8 animate-fade-right">
-                <form onSubmit={handleSubmit}>
-                  <div className="flex flex-col gap-3 sm:gap-5">
-                    <Input className="bg-background capitalize" placeholder="Your Name" type="text" value={name}
-                           onChange={(e) => setName(e.target.value)} required/>
-                    <Input className="bg-background" placeholder="Your Email" type="email" value={email}
-                           onChange={(e) => setEmail(e.target.value)} required/>
-                    <Textarea className="bg-background h-40" placeholder="Your Message" value={message}
-                              onChange={(e) => setMessage(e.target.value)} required/>
-                    <Button className="w-full flex gap-2" type="submit"
-                            disabled={submitted}><PaperPlaneIcon/>Send Message {submitted &&
-                        <ReloadIcon className="animate-spin"/>}</Button>
-                  </div>
-                </form>
-              </div>
+        <div className="grid gap-8 rounded-2xl border border-white/15 bg-[#081225] p-6 text-white shadow-xl sm:p-10 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0">
+            <h3 className="max-w-md text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              Let’s build something{" "}
+              <span className="text-[#F28C45]">together.</span>
+            </h3>
+
+            <p className="mt-4 max-w-md leading-relaxed text-slate-300">
+              Have a project in mind? Tell me what you’re working on.
+            </p>
+
+            <fieldset className="mt-8 min-w-0">
+              <legend id="contact-interest-heading" className="mb-3 text-sm font-semibold">
+                What are you interested in?
+              </legend>
+
+              <RadioGroup
+                value={interested}
+                onValueChange={setInterested}
+                aria-labelledby="contact-interest-heading"
+                className="flex flex-wrap gap-2"
+              >
+                {me.i_will_do.map((item, index) => {
+                  const id = `contact-interest-${index}`;
+
+                  return (
+                    <div key={item}>
+                      <RadioGroupItem value={item} id={id} className="peer sr-only" />
+                      <Label
+                        htmlFor={id}
+                        className="block cursor-pointer rounded-full border border-white/20 px-3 py-2 text-sm text-slate-200 transition-colors hover:border-[#F28C45] peer-data-[state=checked]:border-[#F28C45] peer-data-[state=checked]:bg-[#F28C45] peer-data-[state=checked]:text-[#081225] peer-focus-visible:ring-2 peer-focus-visible:ring-[#F28C45]"
+                      >
+                        {item}
+                      </Label>
+                    </div>
+                  );
+                })}
+              </RadioGroup>
+            </fieldset>
+          </div>
+
+          <form onSubmit={handleSubmit} className="grid min-w-0 content-start gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="contact-name">Name</Label>
+              <Input
+                id="contact-name"
+                name="name"
+                autoComplete="name"
+                placeholder="Your name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                required
+                className={`h-11 ${fieldClassName}`}
+              />
             </div>
-          </Container>
+
+            <div className="grid gap-2">
+              <Label htmlFor="contact-email">Email</Label>
+              <Input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+                className={`h-11 ${fieldClassName}`}
+              />
+            </div>
+
+            <div className="grid gap-2">
+              <Label htmlFor="contact-message">Message</Label>
+              <Textarea
+                id="contact-message"
+                name="message"
+                placeholder="Tell me about your project"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                required
+                className={`min-h-32 resize-y ${fieldClassName}`}
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={submitted}
+              className="h-11 w-full gap-2 rounded-lg bg-[#F28C45] font-semibold text-[#081225] hover:bg-[#FFAA72] focus-visible:ring-[#F28C45]"
+            >
+              {submitted ? (
+                <ReloadIcon aria-hidden="true" className="animate-spin" />
+              ) : (
+                <PaperPlaneIcon aria-hidden="true" />
+              )}
+              {submitted ? "Sending…" : "Send message"}
+            </Button>
+          </form>
         </div>
       </div>
+    </section>
   );
-};
-
-export default ContactForm;
+}

@@ -1,17 +1,35 @@
 [
   {
+    "title": "RoboChess",
+    "description": "At the LeRobot Bilbao Hackathon, our team built a 4×4 chess prototype with an SO-101 robotic arm. I worked on the computer vision pipeline, using OpenCV and ArUco markers to identify pieces and map their positions on the board for integration with the arm.",
+    "github_repo": "https://github.com/Tortuganeitor/Stockfish-Based-Chess-Playing-Robotics-Arm",
+    "project_url": "https://lnkd.in/p/eX4zfw4m",
+    "tags": ["Python", "OpenCV", "ArUco", "LeRobot", "SO-101"],
+    "pictures": [
+      "/projects/project5/chess1.png",
+      "/projects/project5/chess2.png",
+      "/projects/project5/chess3.png"
+    ]
+  },
+  {
+    "title": "Find My Bike Slot",
+    "description": "At BaselHack 2026, our team built a prototype that used YOLO and OpenCV on a Jetson Nano to detect available bicycle parking spots. A Flask API returned the three highest-ranked available spots.",
+    "github_repo": "https://github.com/sdosku20/find-my-bike",
+    "project_url": "https://lnkd.in/p/ePHnWTFn",
+    "tags": ["Python", "YOLO", "OpenCV", "Jetson Nano", "Flask"],
+    "pictures": [
+      "/projects/project4/nano1.png",
+      "/projects/project4/nano2.png",
+      "/projects/project4/nano3.png",
+      "/projects/project4/nano4.png"
+    ]
+  },
+  {
     "title": "Smart Connected Pill Dispenser",
     "description": "Designed and developed a smart ESP32-based pill dispenser for automatic medication dispensing. The system integrates an LCD display, RTC module, stepper motor, buzzer, LED, and a mobile application for alarm scheduling and notifications.",
     "github_repo": "https://github.com/Y00NSS/Pilulier-Intelligent-Connecte",
     "project_url": "https://drive.google.com/file/d/1SNx2jOjRW5AJiy8gfv6plSXsddDLsx41/view?usp=sharing",
-    "tags": [
-      "ESP32",
-      "Arduino",
-      "IoT",
-      "Blynk",
-      "Embedded Systems",
-      "Electronics"
-    ],
+    "tags": ["ESP32", "Arduino", "IoT", "Blynk", "Embedded Systems", "Electronics"],
     "pictures": [
       "/projects/project1/genart1.png",
       "/projects/project1/genart2.png",
@@ -26,13 +44,7 @@
     "description": "Designed and programmed a line-following robot using infrared sensors, a Raspberry Pi Pico, and control algorithms to achieve accurate and reliable path tracking.",
     "github_repo": "https://github.com/Y00NSS/Robot-Suiveur-de-Ligne",
     "project_url": "https://drive.google.com/file/d/1INB8D2wDisKN7SrIBEGvncOcn4KawO1Q/view?usp=sharing",
-    "tags": [
-      "Robotics",
-      "Raspberry Pi Pico",
-      "Sensors",
-      "MicroPython",
-      "Control Systems"
-    ],
+    "tags": ["Robotics", "Raspberry Pi Pico", "Sensors", "MicroPython", "Control Systems"],
     "pictures": [
       "/projects/project2/utopia1.png",
       "/projects/project2/utopia2.png",
@@ -44,12 +56,7 @@
     "description": "Developed an Arduino-based smart irrigation system that automatically waters plants using a soil moisture sensor and an electronically controlled water pump.",
     "github_repo": "https://github.com/Y00NSS/Systeme-Arrosage-Automatique",
     "project_url": "https://drive.google.com/file/d/1WLoWJRcWq3nR0PfOgu2gclUTjULgyBds/view?usp=sharing",
-    "tags": [
-      "Arduino",
-      "Sensors",
-      "Automation",
-      "Electronics"
-    ],
+    "tags": ["Arduino", "Sensors", "Automation", "Electronics"],
     "pictures": [
       "/projects/project3/chatbot1.png",
       "/projects/project3/chatbot2.png",

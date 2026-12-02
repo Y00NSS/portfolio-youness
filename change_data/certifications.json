@@ -25,5 +25,41 @@
     "description": "Official Arduino certification covering microcontroller programming and embedded systems development.",
     "logo": "/certiflogo/arduino-logo.png",
     "url": "https://certifications-assets-cf.arduino.cc/certificates/ab1f698d-5d3e-45ae-9461-0e0d5adf963e.pdf"
+  },
+  {
+    "from": "",
+    "to": "",
+    "title": "Simulink Onramp",
+    "company": "MathWorks",
+    "description": "Introduction to modeling and simulating dynamic systems with Simulink.",
+    "logo": "/certiflogo/matlab.png",
+    "url": ""
+  },
+  {
+    "from": "",
+    "to": "",
+    "title": "Control Design Onramp",
+    "company": "MathWorks",
+    "description": "Introduction to feedback control and controller design.",
+    "logo": "/certiflogo/matlab.png",
+    "url": ""
+  },
+  {
+    "from": "",
+    "to": "",
+    "title": "Simscape Onramp",
+    "company": "MathWorks",
+    "description": "Introduction to building and simulating physical system models with Simscape.",
+    "logo": "/certiflogo/matlab.png",
+    "url": ""
+  },
+  {
+    "from": "",
+    "to": "",
+    "title": "Circuit Simulation Onramp",
+    "company": "MathWorks",
+    "description": "Introduction to modeling and simulating electrical circuits.",
+    "logo": "/certiflogo/matlab.png",
+    "url": ""
   }
 ]

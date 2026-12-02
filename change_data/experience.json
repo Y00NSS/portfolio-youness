@@ -1,20 +1,37 @@
 [
   {
-    "from": "July 2026",
+    "from": "09/2026 – Present",
+    "title": "Robotics Team Member",
+    "company": "Robotronik Phelma, Grenoble, France",
+    "logo": "/logos/Robotronik.jpg",
+    "description": "As a member of Robotronik Phelma, I work on robotics projects with other students and take part in robotics competitions. I contribute to prototype design and testing, working with both hardware and software. Through the club, I develop my skills in teamwork, system integration, and troubleshooting.",
+    "media": [
+      {
+        "src": "/experience/robotronik-1.jpg",
+        "alt": "Robotronik team projects"
+      },
+      {
+        "src": "/experience/robotronik-2.jpg",
+        "alt": "Robotronik Phelma",
+        "href": "https://robotronik.fr/"
+      }
+    ]
+  },
+  {
+    "from": "06/2026 – 07/2026",
     "title": "Industrial Control Systems Intern",
     "company": "OCP SA, Morocco",
-    "description": "Gained hands-on experience with industrial automation systems, instrumentation, electrical maintenance, and industrial control systems used in the phosphate industry."
-  },
-  {
-    "from": "June 2026",
-    "title": "UBO Creathon Participant",
-    "company": "Université de Bretagne Occidentale, France",
-    "description": "Designed and developed a smart connected pill dispenser based on the ESP32, featuring automatic medication dispensing, notifications, and a mobile application."
-  },
-  {
-    "from": "May 2026",
-    "title": "Line-Following Robot Project",
-    "company": "IUT GEII Brest-Morlaix, France",
-    "description": "Designed and programmed a line-following robot using infrared sensors, DC motors, and control algorithms."
+    "logo": "/logos/OCP.jpg",
+    "description": "My internship at OCP gave me firsthand experience in a professional industrial environment. I spent time with engineering teams and observed how they monitor and maintain industrial installations. I learned how automation, instrumentation, and electrical distribution work together, and how safety procedures guide day-to-day operations.",
+    "media": [
+      {
+        "src": "/experience/ocp-1.jpg",
+        "alt": "Electrical distribution diagram"
+      },
+      {
+        "src": "/experience/ocp-2.png",
+        "alt": "Industrial equipment overview"
+      }
+    ]
   }
 ]

@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 @layer base {
   :root {
     --background: var(--background-custom);
@@ -53,13 +52,25 @@
 }
 
 @layer base {
-    * {
-        @apply border-border;
-    }
+  * {
+    @apply border-border;
+  }
 
-    body {
-        font-family: 'Inter', sans-serif;
-        @apply bg-background text-foreground;
-    }
+  body {
+    font-family: "Inter", sans-serif;
+    @apply bg-background text-foreground;
+  }
 }
 
+.section-heading-accent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-heading-accent::before {
+  content: "";
+  flex: 0 0 2rem;
+  height: 2px;
+  background-color: #F28C45;
+}

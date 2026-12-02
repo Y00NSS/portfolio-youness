@@ -1,5 +1,5 @@
-import React from 'react';
-import Link from "next/link";
+"use client";
+
 import { Button } from "@/components/ui/button";
 
 interface NavLink {
@@ -12,25 +12,23 @@ interface Props {
   className?: "link" | "default" | "destructive";
 }
 
-const ScrollLink = ({ link, className="link" }: Props) => {
-  const scrollToSection = () => {
-    const element = document.getElementById(link.id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const buttonVariant = className && ["link", "default", "destructive"].includes(className)
-    ? className
-    : "default";
+export default function ScrollLink({ link, className = "link" }: Props) {
+  function scrollToSection() {
+    document.getElementById(link.id)?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
 
   return (
     <div>
-      <Button className="text-foreground transition-all" variant={buttonVariant} onClick={() => scrollToSection()}>
+      <Button
+        type="button"
+        variant={className}
+        onClick={scrollToSection}
+        className="text-foreground transition-colors duration-200 hover:text-[#F28C45] focus-visible:text-[#F28C45]"
+      >
         {link.title}
       </Button>
     </div>
   );
-};
-
-export default ScrollLink;
+}

@@ -71,11 +71,11 @@ const MyProjects = () => {
         <Container>
           <div className="animate-fade-up">
             <div className="flex flex-col gap-3">
-              <h2 className="font-semibold tracking-tighter sm:text-3xl text-2xl">
-                My Projects
-              </h2>
+              <h2 className="section-heading-accent text-2xl font-semibold tracking-tighter sm:text-3xl">
+  My Projects
+</h2>
               <p className="text-muted-foreground">
-                Quelques projets que j&apos;ai réalisés jusqu&apos;à présent.
+                Here are some of the projects I’ve worked on so far
               </p>
               <div>
                 <Carousel setApi={setApi}>

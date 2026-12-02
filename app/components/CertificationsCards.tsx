@@ -10,9 +10,9 @@ import { ArrowRightIcon } from "@radix-ui/react-icons";
 const CertificationsCards = () => {
   return (
     <div className="sm:py-10 py-5 flex flex-col animate-fade-right w-full">
-      <h2 className="font-semibold tracking-tighter sm:text-3xl flex sm:mb-10 mb-5 sm:justify-center text-2xl">
-        Certifications
-      </h2>
+      <h2 className="section-heading-accent mb-5 text-2xl font-semibold tracking-tighter sm:mb-10 sm:justify-center sm:text-3xl">
+  Certifications
+</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
         {certifications.map((item, index) => (
           <Card key={index} className="bg-slate-900 border-none shadow-xl hover:-translate-y-1 transition duration-300">
